@@ -1,0 +1,31 @@
+2025/09/18 15:23:47 This is the Cloud SQL Proxy v1. It is no longer receiving active feature development. For the latest features and improvements, migrate to the v2 version of the Cloud SQL Proxy. For details, see: https://github.com/GoogleCloudPlatform/cloud-sql-proxy/blob/main/migration-guide.md
+2025/09/18 15:23:47 current FDs rlimit set to 1048576, wanted limit is 8500. Nothing to do here.
+2025/09/18 15:23:49 listen tcp 127.0.0.1:5432: bind: address already in use
+2025/09/18 15:23:52 This is the Cloud SQL Proxy v1. It is no longer receiving active feature development. For the latest features and improvements, migrate to the v2 version of the Cloud SQL Proxy. For details, see: https://github.com/GoogleCloudPlatform/cloud-sql-proxy/blob/main/migration-guide.md
+2025/09/18 15:23:52 current FDs rlimit set to 1048576, wanted limit is 8500. Nothing to do here.
+2025/09/18 15:23:55 listen tcp 127.0.0.1:5432: bind: address already in use
+2025/09/18 15:24:00 This is the Cloud SQL Proxy v1. It is no longer receiving active feature development. For the latest features and improvements, migrate to the v2 version of the Cloud SQL Proxy. For details, see: https://github.com/GoogleCloudPlatform/cloud-sql-proxy/blob/main/migration-guide.md
+2025/09/18 15:24:00 current FDs rlimit set to 1048576, wanted limit is 8500. Nothing to do here.
+2025/09/18 15:24:02 listen tcp 127.0.0.1:5432: bind: address already in use
+2025/09/18 15:24:14 This is the Cloud SQL Proxy v1. It is no longer receiving active feature development. For the latest features and improvements, migrate to the v2 version of the Cloud SQL Proxy. For details, see: https://github.com/GoogleCloudPlatform/cloud-sql-proxy/blob/main/migration-guide.md
+2025/09/18 15:24:14 current FDs rlimit set to 1048576, wanted limit is 8500. Nothing to do here.
+2025/09/18 15:24:16 This is the Cloud SQL Proxy v1. It is no longer receiving active feature development. For the latest features and improvements, migrate to the v2 version of the Cloud SQL Proxy. For details, see: https://github.com/GoogleCloudPlatform/cloud-sql-proxy/blob/main/migration-guide.md
+2025/09/18 15:24:16 current FDs rlimit set to 1048576, wanted limit is 8500. Nothing to do here.
+2025/09/18 15:24:17 Listening on 127.0.0.1:5432 for mindgut-dd760:asia-south2:mindgut
+2025/09/18 15:24:17 Ready for new connections
+2025/09/18 15:24:18 This is the Cloud SQL Proxy v1. It is no longer receiving active feature development. For the latest features and improvements, migrate to the v2 version of the Cloud SQL Proxy. For details, see: https://github.com/GoogleCloudPlatform/cloud-sql-proxy/blob/main/migration-guide.md
+2025/09/18 15:24:18 current FDs rlimit set to 1048576, wanted limit is 8500. Nothing to do here.
+2025/09/18 15:24:18 Generated RSA key in 806.278593ms
+2025/09/18 15:24:19 listen tcp 127.0.0.1:5432: bind: address already in use
+2025/09/18 15:24:21 listen tcp 127.0.0.1:5432: bind: address already in use
+2025/09/18 15:24:25 This is the Cloud SQL Proxy v1. It is no longer receiving active feature development. For the latest features and improvements, migrate to the v2 version of the Cloud SQL Proxy. For details, see: https://github.com/GoogleCloudPlatform/cloud-sql-proxy/blob/main/migration-guide.md
+2025/09/18 15:24:25 current FDs rlimit set to 1048576, wanted limit is 8500. Nothing to do here.
+2025/09/18 15:24:28 listen tcp 127.0.0.1:5432: bind: address already in use
+2025/09/18 15:25:44 New connection for "mindgut-dd760:asia-south2:mindgut"
+2025/09/18 15:25:44 refreshing ephemeral certificate for instance mindgut-dd760:asia-south2:mindgut
+2025/09/18 15:25:45 Scheduling refresh of ephemeral certificate in 54m58s
+2025/09/18 15:30:10 Client closed local connection on 127.0.0.1:5432
+2025/09/18 15:30:22 New connection for "mindgut-dd760:asia-south2:mindgut"
+2025/09/18 16:20:44 ephemeral certificate for instance mindgut-dd760:asia-south2:mindgut will expire soon, refreshing now.
+2025/09/18 16:20:44 refreshing ephemeral certificate for instance mindgut-dd760:asia-south2:mindgut
+2025/09/18 16:20:44 Scheduling refresh of ephemeral certificate in 54m59s
