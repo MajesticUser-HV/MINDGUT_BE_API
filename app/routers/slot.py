@@ -51,3 +51,6 @@ async def approve_slot(slot_id: str, db: AsyncSession = Depends(get_db)):
     if not slot:
         raise HTTPException(status_code=404, detail="Slot not found or not booked")
     return slot
+
+
+    
