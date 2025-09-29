@@ -13,3 +13,4 @@ class Patient(Base):
     phone = Column(String)
 
     daily_logs = relationship("DailyLog", back_populates="patient")
+    slots = relationship("Slot", back_populates="patient", lazy="joined")

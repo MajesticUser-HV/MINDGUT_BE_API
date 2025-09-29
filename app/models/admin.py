@@ -1,5 +1,6 @@
 from sqlalchemy import Column, String, Date
 from app.models.base import Base
+from sqlalchemy.orm import relationship
 
 class Admin(Base):
     __tablename__ = "admins"
@@ -11,3 +12,5 @@ class Admin(Base):
     dob = Column(Date)
     email = Column(String)
     phone = Column(String)
+
+    slots = relationship("Slot", back_populates="admin", lazy="joined")

@@ -2,7 +2,10 @@ from fastapi import FastAPI
 from app.routers import patient
 from app.routers import admin
 from app.routers import daily_log_router
+from app.routers import slot
+from app.oauth_routes import router as oauth_router
 from app.database import Base, engine
+
 
 app = FastAPI(title="MindGut API")
 
@@ -20,7 +23,8 @@ async def on_startup():
 app.include_router(patient.router)
 app.include_router(admin.router)    
 app.include_router(daily_log_router.router) 
-
+app.include_router(slot.router)
+app.include_router(oauth_router)
 
 
 
