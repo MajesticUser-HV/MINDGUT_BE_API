@@ -4,18 +4,22 @@ from app.models.slots import Slot
 from app.schemas.slots import SlotCreate, SlotBook
 from datetime import timedelta
 
-from app.google_calendar_service import create_meet_event  # import service-account helper
+from app.google_calendar import create_meet_event  # import service-account helper
 
 async def create_slots(db: AsyncSession, payload: SlotCreate) -> list[Slot]:
     slots_to_create = []
-    for dt in payload.slots_array:
+
+    for slot_data in payload.slots_array:
         slot = Slot(
-            date_time=dt,
+            slot_date=slot_data.slot_date,
+            slot_start_date=slot_data.slot_start_date,
+            slot_end_date=slot_data.slot_end_date,
             status="available",
             admin_id=payload.admin_id
         )
         db.add(slot)
         slots_to_create.append(slot)
+
     await db.commit()
     for slot in slots_to_create:
         await db.refresh(slot)
@@ -24,6 +28,12 @@ async def create_slots(db: AsyncSession, payload: SlotCreate) -> list[Slot]:
 async def get_available_slots(db: AsyncSession) -> list[Slot]:
     result = await db.execute(select(Slot).where(Slot.status == "available"))
     return result.unique().scalars().all()
+
+async def get_available_slots_by_admin(db: AsyncSession, admin_id: str):
+    result = await db.execute(
+        select(Slot).where(Slot.status == "available", Slot.admin_id == admin_id)
+    )
+    return result.scalars().all()
 
 async def book_slot(db: AsyncSession, payload: SlotBook) -> Slot | None:
     result = await db.execute(

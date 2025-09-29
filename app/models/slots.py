@@ -10,7 +10,11 @@ class Slot(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True)
     date_time = Column(DateTime(timezone=True), nullable=False, index=True)
     status = Column(String, default="available", nullable=False)   # available/booked/approved
-
+    
+    slot_date = Column(DateTime, nullable=False)
+    slot_start_date = Column(DateTime, nullable=False)
+    slot_end_date = Column(DateTime, nullable=False)
+    
     admin_id = Column(String, ForeignKey("admins.admin_id"), nullable=False)  # dietitian/admin who creates the slot
     patient_id = Column(String, ForeignKey("patients.patient_id"), nullable=True)
 

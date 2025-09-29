@@ -24,10 +24,18 @@ app.include_router(patient.router)
 app.include_router(admin.router)    
 app.include_router(daily_log_router.router) 
 app.include_router(slot.router)
+
 app.include_router(oauth_router)
 
 
 
+#server
+#(.venv) maanya_shekar08@mindgut-api:~/MINDGUT_BE_API$ sudo systemctl restart mindgut
+#(.venv) maanya_shekar08@mindgut-api:~/MINDGUT_BE_API$ sudo systemctl status mindgut -n 50 --no-pager
+
+
+
+#source .venv/bin/activate
 
 #./cloud_sql_proxy -instances=mindgut-dd760:asia-south2:mindgut=tcp:5432 &
 # uvicorn app.main:app --reload --host 0.0.0.0 --port 8080
