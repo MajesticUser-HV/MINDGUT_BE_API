@@ -34,7 +34,7 @@ class SlotCreate(BaseModel):
     slots_array: List[SlotTimeRange]
 
 class SlotBook(BaseModel):
-    date_time: datetime
+    date: date
     video_call: bool
     patient_id: str
 
@@ -49,9 +49,21 @@ class SlotOutFull(BaseModel):
     video_call: bool
     meet_link: Optional[str]
 
+class AvailableSlot(BaseModel):
+    id: UUID
+    slot_date: datetime
+    slot_start_date: datetime
+    slot_end_date: datetime
+
+class AvailableSlotsResponse(BaseModel):
+    admin_id: str
+    slots_array: List[AvailableSlot]
+
 class SlotOut(BaseModel):
     id: UUID
-    date_time: datetime
+    slot_date: datetime
+    slot_start_date: datetime
+    slot_end_date: datetime
     status: str
     admin_id: str
     patient_id: Optional[str]

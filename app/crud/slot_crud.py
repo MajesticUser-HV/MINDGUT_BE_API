@@ -3,6 +3,8 @@ from sqlalchemy.future import select
 from app.models.slots import Slot
 from app.schemas.slots import SlotCreate, SlotBook
 from datetime import timedelta
+from typing import List, Dict, Any
+from sqlalchemy import select, Date
 
 from app.google_calendar import create_meet_event  # import service-account helper
 
@@ -23,32 +25,55 @@ async def create_slots(db: AsyncSession, payload: SlotCreate) -> list[Slot]:
     await db.commit()
     for slot in slots_to_create:
         await db.refresh(slot)
+
     return slots_to_create
 
-async def get_available_slots(db: AsyncSession) -> list[Slot]:
+async def get_available_slots(db: AsyncSession) -> dict:
+    """
+    Returns available slots with id, slot_date, start/end times grouped for response.
+    """
     result = await db.execute(select(Slot).where(Slot.status == "available"))
-    return result.unique().scalars().all()
+    slots: list[Slot] = result.unique().scalars().all()
 
-async def get_available_slots_by_admin(db: AsyncSession, admin_id: str):
-    result = await db.execute(
-        select(Slot).where(Slot.status == "available", Slot.admin_id == admin_id)
-    )
-    return result.scalars().all()
+    if not slots:
+        return {"admin_id": None, "slots_array": []}
+
+    admin_id = slots[0].admin_id  # assuming same admin
+
+    slots_array = [
+        {
+            "slot_id": str(slot.id),
+            "slot_date": slot.slot_date,
+            "slot_start_date": slot.slot_start_date,
+            "slot_end_date": slot.slot_end_date
+        }
+        for slot in slots
+    ]
+
+    return {
+        "admin_id": admin_id,
+        "slots_array": slots_array
+    }
 
 async def book_slot(db: AsyncSession, payload: SlotBook) -> Slot | None:
+    # Find any available slot for that date
     result = await db.execute(
-        select(Slot).where(
-            Slot.date_time == payload.date_time,
+        select(Slot)
+        .where(
+            cast(Slot.slot_date, Date) == payload.date,
             Slot.status == "available"
         )
+        .order_by(Slot.slot_start_date)
     )
     slot = result.scalars().first()
     if not slot:
         return None
 
+    # Book the slot
     slot.status = "booked"
     slot.patient_id = payload.patient_id
     slot.video_call = payload.video_call
+
     db.add(slot)
     await db.commit()
     await db.refresh(slot)
@@ -66,7 +91,7 @@ async def approve_slot(db: AsyncSession, slot_id: str):
         return None
 
     # Generate Google Meet event using service account
-    meet_link = create_meet_event(slot.date_time)
+    meet_link = create_meet_event(slot.slot_start_date)
 
     # Update slot in DB
     slot.status = "approved"
