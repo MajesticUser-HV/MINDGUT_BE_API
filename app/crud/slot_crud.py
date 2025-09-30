@@ -4,7 +4,7 @@ from app.models.slots import Slot
 from app.schemas.slots import SlotCreate, SlotBook
 from datetime import timedelta
 from typing import List, Dict, Any
-from sqlalchemy import select, Date
+from sqlalchemy import select, Date, cast
 
 from app.google_calendar import create_meet_event  # import service-account helper
 

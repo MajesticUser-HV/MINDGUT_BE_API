@@ -12,7 +12,7 @@ router = APIRouter(prefix="/slots", tags=["Slots"])
 #1.Add slots for a given day
 @router.post("/", response_model=List[SlotOut])
 async def add_slots_for_day(payload: SlotCreate, db: AsyncSession = Depends(get_db)):
-    return await slot_crud.create_slots(db, payload)
+    return await create_slots(db, payload)
 
 @router.get("/available")
 async def available_slots(db: AsyncSession = Depends(get_db)):
