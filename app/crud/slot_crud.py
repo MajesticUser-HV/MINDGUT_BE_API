@@ -7,6 +7,7 @@ from typing import List, Dict, Any
 from sqlalchemy import select, Date, cast
 
 from app.google_calendar import create_meet_event  # import service-account helper
+from app.google_calendar_dummy import create_meet_event_dummy
 
 async def create_slots(db: AsyncSession, payload: SlotCreate) -> list[Slot]:
     slots_to_create = []
@@ -56,16 +57,11 @@ async def get_available_slots(db: AsyncSession) -> dict:
     }
 
 async def book_slot(db: AsyncSession, payload: SlotBook) -> Slot | None:
-    # Find any available slot for that date
     result = await db.execute(
-        select(Slot)
-        .where(
-            cast(Slot.slot_date, Date) == payload.date,
-            Slot.status == "available"
-        )
-        .order_by(Slot.slot_start_date)
+        select(Slot).where(Slot.id == payload.slot_id, Slot.status == "available")
     )
     slot = result.scalars().first()
+
     if not slot:
         return None
 
@@ -79,6 +75,13 @@ async def book_slot(db: AsyncSession, payload: SlotBook) -> Slot | None:
     await db.refresh(slot)
     return slot
 
+async def get_booked_slots(db: AsyncSession):
+    result = await db.execute(
+        select(Slot).where(Slot.status.in_(["booked", "approved"]))
+    )
+    slots = result.unique().scalars().all()
+    return slots or []      
+
 async def approve_slot(db: AsyncSession, slot_id: str):
     result = await db.execute(select(Slot).where(Slot.id == slot_id))
     slot = result.scalars().first()
@@ -90,10 +93,8 @@ async def approve_slot(db: AsyncSession, slot_id: str):
     if slot.status != "booked":
         return None
 
-    # Generate Google Meet event using service account
-    meet_link = create_meet_event(slot.slot_start_date)
+    meet_link = create_meet_event_dummy(slot.slot_start_date)
 
-    # Update slot in DB
     slot.status = "approved"
     slot.video_call = True
     slot.meet_link = meet_link

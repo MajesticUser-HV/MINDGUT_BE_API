@@ -34,7 +34,7 @@ class SlotCreate(BaseModel):
     slots_array: List[SlotTimeRange]
 
 class SlotBook(BaseModel):
-    date: date
+    slot_id: UUID
     video_call: bool
     patient_id: str
 

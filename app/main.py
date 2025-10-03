@@ -3,7 +3,7 @@ from app.routers import patient
 from app.routers import admin
 from app.routers import daily_log_router
 from app.routers import slot
-from app.oauth_routes import router as oauth_router
+# from app.oauth_routes import router as oauth_router
 from app.database import Base, engine
 
 
@@ -25,7 +25,7 @@ app.include_router(admin.router)
 app.include_router(daily_log_router.router) 
 app.include_router(slot.router)
 
-app.include_router(oauth_router)
+# app.include_router(oauth_router)
 
 
 
