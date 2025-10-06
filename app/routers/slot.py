@@ -4,7 +4,7 @@ from typing import List, Dict, Any
 from app.database import get_db
 from app.schemas.slots import SlotCreate, SlotBook, SlotOut, SlotOutFull
 from app.crud.slot_crud import create_slots, get_available_slots, book_slot, approve_slot
-from app.crud.slot_crud import book_slot as crud_book_slot, approve_slot, book_slot, get_booked_slots, delete_available_slots_by_admin, delete_booked_slot_by_id
+from app.crud.slot_crud import book_slot as crud_book_slot, approve_slot, book_slot, get_booked_slots, delete_available_slots_by_admin, delete_booked_slot_by_id, get_booked_slots_by_patient
 from sqlalchemy import select, Date
 from uuid import UUID
 
@@ -50,6 +50,12 @@ async def book_slot_endpoint(payload: SlotBook, db: AsyncSession = Depends(get_d
 @router.get("/booked", response_model=List[SlotOut])
 async def get_booked_slots_endpoint(db: AsyncSession = Depends(get_db)):
     slots = await get_booked_slots(db)
+    return slots
+
+# Get booked/approved slots by patient_id
+@router.get("/booked/patient/{patient_id}", response_model=List[SlotOut])
+async def get_booked_slots_for_patient(patient_id: str, db: AsyncSession = Depends(get_db)):
+    slots = await get_booked_slots_by_patient(db, patient_id)
     return slots
 
 @router.delete("/booked/{slot_id}", response_model=SlotOut)

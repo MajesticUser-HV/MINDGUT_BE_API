@@ -94,6 +94,16 @@ async def get_booked_slots(db: AsyncSession):
     slots = result.unique().scalars().all()
     return slots or []      
 
+# Get booked/approved slots by patient_id
+async def get_booked_slots_by_patient(db: AsyncSession, patient_id: str):
+    result = await db.execute(
+        select(Slot).where(
+            Slot.status.in_(["booked", "approved"]),
+            Slot.patient_id == patient_id
+        )
+    )
+    return result.unique().scalars().all() or []
+
 async def delete_booked_slot_by_id(db: AsyncSession, slot_id: UUID):
     """
     Delete a booked slot by its slot_id (only if status is 'booked' or 'approved').
