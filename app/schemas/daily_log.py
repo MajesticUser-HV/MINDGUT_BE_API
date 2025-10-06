@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 from datetime import date
 from typing import Optional
+import base64
 
 class DailyLogBase(BaseModel):
     breakfast: Optional[str]
@@ -11,10 +12,10 @@ class DailyLogBase(BaseModel):
     exercise_type: Optional[str]
     exercise_duration: Optional[float]
     medication_intake: Optional[str]
-    photo_meal: Optional[bytes]   
+    photo_meal: Optional[str] = None   
     symptoms: Optional[str]
     pain_level: Optional[float]
-    stool_pic: Optional[bytes]  
+    stool_pic: Optional[str] = None    
     entered_date: date
     feedback: Optional[str] = None
 
@@ -31,10 +32,10 @@ class DailyLogCreate(BaseModel):
     exercise_type: Optional[str]
     exercise_duration: Optional[float]
     medication_intake: Optional[str]
-    photo_meal: Optional[str] = None
+    photo_meal: Optional[str] = None    
     symptoms: Optional[str]
     pain_level: Optional[float]
-    stool_pic: Optional[str] = None
+    stool_pic: Optional[str] = None     
     entered_date: date
 
 class DailyLogUpdate(DailyLogBase):
@@ -46,3 +47,25 @@ class DailyLogOut(DailyLogBase):
 
     class Config:
         orm_mode = True
+
+    @classmethod
+    def from_orm_obj(cls, log):
+        """Convert DB object to Pydantic model, encode images as Base64."""
+        return cls(
+            id=log.id,
+            patient_id=log.patient_id,
+            breakfast=log.breakfast,
+            lunch=log.lunch,
+            dinner=log.dinner,
+            weight=log.weight,
+            sleep_hours=log.sleep_hours,
+            exercise_type=log.exercise_type,
+            exercise_duration=log.exercise_duration,
+            medication_intake=log.medication_intake,
+            symptoms=log.symptoms,
+            pain_level=log.pain_level,
+            entered_date=log.entered_date,
+            feedback=log.feedback,
+            photo_meal=base64.b64encode(log.photo_meal).decode("utf-8") if log.photo_meal else None,
+            stool_pic=base64.b64encode(log.stool_pic).decode("utf-8") if log.stool_pic else None,
+        )

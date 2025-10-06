@@ -6,7 +6,6 @@ from app.schemas.daily_log import DailyLogCreate, DailyLogUpdate
 from fastapi import HTTPException
 
 
-
 async def decode_base64_field(field_value: str, field_name: str) -> bytes | None:
     """Safely decode a base64 string to bytes. Returns None if input is None or empty."""
     if not field_value:
@@ -27,6 +26,26 @@ async def create_daily_log(db: AsyncSession, log: DailyLogCreate) -> DailyLog:
     await db.commit()
     await db.refresh(new_log)
     return new_log
+
+def daily_log_to_dict(log: DailyLog):
+    return {
+        "id": log.id,
+        "patient_id": log.patient_id,
+        "breakfast": log.breakfast,
+        "lunch": log.lunch,
+        "dinner": log.dinner,
+        "weight": log.weight,
+        "sleep_hours": log.sleep_hours,
+        "exercise_type": log.exercise_type,
+        "exercise_duration": log.exercise_duration,
+        "medication_intake": log.medication_intake,
+        "photo_meal": base64.b64encode(log.photo_meal).decode("utf-8") if log.photo_meal else None,
+        "symptoms": log.symptoms,
+        "pain_level": log.pain_level,
+        "stool_pic": base64.b64encode(log.stool_pic).decode("utf-8") if log.stool_pic else None,
+        "entered_date": log.entered_date.isoformat(),
+        "feedback": log.feedback,
+    }
 
 async def get_daily_log(db: AsyncSession, log_id: int) -> DailyLog | None:
     result = await db.execute(select(DailyLog).where(DailyLog.id == log_id))
