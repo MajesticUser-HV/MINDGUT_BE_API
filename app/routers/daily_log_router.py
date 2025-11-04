@@ -167,6 +167,7 @@
 #     logs = result.scalars().all()
 #     return [log_to_out(log) for log in logs]
 
+import base64
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing import List, Optional
@@ -182,7 +183,7 @@ from app.crud.daily_log_crud import (
     update_daily_log,
     delete_daily_log,
 )
-import base64
+
 
 router = APIRouter(prefix="/daily_logs", tags=["Daily Logs"])
 
