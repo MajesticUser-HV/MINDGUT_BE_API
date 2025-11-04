@@ -32,7 +32,8 @@ app.include_router(slot.router)
 #server
 #(.venv) maanya_shekar08@mindgut-api:~/MINDGUT_BE_API$ sudo systemctl restart mindgut
 #(.venv) maanya_shekar08@mindgut-api:~/MINDGUT_BE_API$ sudo systemctl status mindgut -n 50 --no-pager
-
+#sudo systemctl stop mindgut
+#sudo systemctl start mindgut
 
 
 #source .venv/bin/activate
